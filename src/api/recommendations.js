@@ -1,5 +1,7 @@
+const API_BASE_URL = "https://carrecomsysbackend.onrender.com";
+
 export async function recommendCars(filters, { signal } = {}) {
-  const res = await fetch("/api/recommend", {
+  const res = await fetch(`${API_BASE_URL}/api/recommend`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(filters),
@@ -20,4 +22,3 @@ export async function recommendCars(filters, { signal } = {}) {
 
   return data;
 }
-
